@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>IG Declutter</title>
+    <style>
+      :root {
+        --ground: #111420;
+        --surface: #1a1e2c;
+        --line: #2a3043;
+        --ink: #e2e5f0;
+        --muted: #79819c;
+        --accent: #d06fa8;
+        --mono: ui-monospace, "SF Mono", "Roboto Mono", monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 288px;
+        margin: 0;
+        padding: 16px 14px 14px;
+        background: var(--ground);
+        color: var(--ink);
+        font: 13px/1.5 system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      }
+
+      h1 {
+        margin: 0 0 2px;
+        font-size: 14px;
+        font-weight: 650;
+        letter-spacing: 0.01em;
+      }
+
+      .sub {
+        margin: 0 0 14px;
+        color: var(--muted);
+        font: 11px/1.4 var(--mono);
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        padding: 9px 10px;
+        margin-bottom: 4px;
+        border: 1px solid transparent;
+        border-radius: 7px;
+        background: var(--surface);
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .row:hover {
+        border-color: var(--line);
+      }
+
+      .row:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+
+      .state {
+        flex: none;
+        width: 34px;
+        font: 11px/1 var(--mono);
+        letter-spacing: 0.06em;
+        color: var(--muted);
+      }
+
+      .row[aria-pressed="true"] .state {
+        color: var(--accent);
+      }
+
+      .naming {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 10px;
+        padding: 0 10px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .naming button {
+        all: unset;
+        box-sizing: border-box;
+        padding: 4px 9px;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        font: 11px/1 var(--mono);
+        color: var(--muted);
+        cursor: pointer;
+      }
+
+      .naming button[aria-pressed="true"] {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .naming button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+
+      .width {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 12px;
+        padding: 0 10px;
+      }
+
+      .width label {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .width input {
+        flex: 1;
+        accent-color: var(--accent);
+      }
+
+      .width output {
+        width: 46px;
+        font: 11px/1 var(--mono);
+        text-align: right;
+        color: var(--accent);
+      }
+
+      footer {
+        margin-top: 14px;
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .row {
+          transition: border-color 0.12s ease;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>IG Declutter</h1>
+    <p class="sub">instagram.com / desktop</p>
+
+    <button class="row" data-key="hide-sidebar" aria-pressed="false">
+      <span class="state" aria-hidden="true">[   ]</span>
+      <span>右のおすすめ欄を隠す</span>
+    </button>
+
+    <button class="row" data-key="hide-suggested" aria-pressed="false">
+      <span class="state" aria-hidden="true">[   ]</span>
+      <span>おすすめ投稿を隠す</span>
+    </button>
+
+    <button class="row" data-key="hide-stories" aria-pressed="false">
+      <span class="state" aria-hidden="true">[   ]</span>
+      <span>ストーリーズの列を隠す</span>
+    </button>
+
+    <button class="row" data-key="hide-reels" aria-pressed="false">
+      <span class="state" aria-hidden="true">[   ]</span>
+      <span>ナビからリール／発見を外す</span>
+    </button>
+
+    <button class="row" data-key="wide" aria-pressed="false">
+      <span class="state" aria-hidden="true">[   ]</span>
+      <span>フィードを広げる</span>
+    </button>
+
+    <button class="row" data-key="viewer" aria-pressed="false">
+      <span class="state" aria-hidden="true">[   ]</span>
+      <span>画像クリックで原寸ビューア</span>
+    </button>
+
+    <button class="row" data-key="grid" aria-pressed="false">
+      <span class="state" aria-hidden="true">[   ]</span>
+      <span>プロフィールのグリッドでも開く</span>
+    </button>
+
+    <button class="row" data-key="videos" aria-pressed="false">
+      <span class="state" aria-hidden="true">[   ]</span>
+      <span>動画も保存する</span>
+    </button>
+
+    <div class="naming">
+      <span>ファイル名</span>
+      <button type="button" data-naming="shortcode">shortcode</button>
+      <button type="button" data-naming="date">日時</button>
+    </div>
+
+    <div class="width">
+      <label for="feedWidth">幅</label>
+      <input id="feedWidth" type="range" min="480" max="1000" step="20" value="680" />
+      <output for="feedWidth">680px</output>
+    </div>
+
+    <footer>
+      変更は再読み込みなしで反映。ビューアは ← → で送り、Z で等倍、S で保存、Esc で閉じる。<br />
+      「日時」は投稿日時（UTC）。insta-ray 側の命名と揃えたいとき用。
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

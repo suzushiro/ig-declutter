@@ -1,0 +1,213 @@
+/* すべての整理ルールは <html> のクラスで切り替える。
+   要素の特定は content.js が data-igd-* 属性を付けて行う（IGのクラス名はハッシュで毎回変わるため）。 */
+
+/* --- 右サイドバー（おすすめユーザー・フッターリンク） --- */
+html.igd-hide-sidebar [data-igd-sidebar] {
+  display: none !important;
+}
+
+/* --- ストーリーズのトレイ --- */
+html.igd-hide-stories [data-igd-stories] {
+  display: none !important;
+}
+
+/* --- フィードに混ざる「おすすめの投稿」 --- */
+html.igd-hide-suggested article[data-igd-suggested] {
+  display: none !important;
+}
+
+/* --- 左ナビからリール／発見タブを外す --- */
+html.igd-hide-reels [data-igd-nav="reels"],
+html.igd-hide-reels [data-igd-nav="explore"] {
+  display: none !important;
+}
+
+/* --- フィードを広くする --- */
+html.igd-wide main article {
+  max-width: var(--igd-feed-width, 680px) !important;
+  width: 100% !important;
+}
+html.igd-wide main article > div,
+html.igd-wide main article div[role="button"] > div {
+  max-width: none !important;
+}
+html.igd-wide main article img[srcset] {
+  width: 100% !important;
+  height: auto !important;
+  max-height: 90vh !important;
+  object-fit: contain !important;
+}
+
+/* --- 保存ボタン --- */
+.igd-save {
+  all: unset;
+  box-sizing: border-box;
+  margin-left: auto;
+  padding: 4px 10px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  font: 600 12px/1.4 system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  color: #d06fa8;
+  cursor: pointer;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+.igd-save:hover,
+.igd-save:focus-visible {
+  opacity: 1;
+  background: color-mix(in srgb, #d06fa8 14%, transparent);
+}
+.igd-save:focus-visible {
+  outline: 2px solid #d06fa8;
+  outline-offset: 2px;
+}
+.igd-save[disabled] {
+  cursor: progress;
+  opacity: 0.5;
+}
+
+/* --- 原寸ビューア --- */
+html.igd-modal,
+html.igd-modal body {
+  overflow: hidden !important;
+}
+
+.igd-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: none;
+  flex-direction: column;
+  background: rgba(8, 9, 14, 0.94);
+  backdrop-filter: blur(14px);
+  color: #e2e5f0;
+  font: 13px/1.5 system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif;
+}
+
+.igd-viewer.igd-open {
+  display: flex;
+}
+
+.igd-viewer:focus {
+  outline: none;
+}
+
+.igd-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.igd-stage img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  cursor: zoom-in;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.igd-viewer.igd-zoomed .igd-stage {
+  overflow: auto;
+  align-items: flex-start;
+  justify-content: flex-start;
+  cursor: grab;
+  padding: 0;
+}
+
+.igd-viewer.igd-zoomed .igd-stage img {
+  max-width: none;
+  max-height: none;
+  width: auto;
+  height: auto;
+  object-fit: none;
+  margin: auto;
+  cursor: zoom-out;
+}
+
+/* 拡大中にドラッグしている間だけ掴んでいる見た目にする */
+.igd-viewer.igd-zoomed .igd-stage:active img {
+  cursor: grabbing;
+}
+
+.igd-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.igd-bar button {
+  all: unset;
+  box-sizing: border-box;
+  padding: 5px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  font: 500 12px/1.3 system-ui, sans-serif;
+  color: #e2e5f0;
+  cursor: pointer;
+}
+
+.igd-bar button:hover:not([disabled]) {
+  border-color: #d06fa8;
+  color: #d06fa8;
+}
+
+.igd-bar button:focus-visible {
+  outline: 2px solid #d06fa8;
+  outline-offset: 2px;
+}
+
+.igd-bar button[disabled] {
+  opacity: 0.45;
+  cursor: progress;
+}
+
+.igd-bar button[data-act="prev"],
+.igd-bar button[data-act="next"] {
+  padding: 2px 12px;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.igd-counter,
+.igd-status {
+  font: 11px/1 ui-monospace, "SF Mono", monospace;
+  letter-spacing: 0.06em;
+  color: #d06fa8;
+}
+
+.igd-status {
+  color: #79819c;
+  min-width: 88px;
+}
+
+.igd-spacer {
+  flex: 1;
+}
+
+/* --- ビューア内の動画 --- */
+.igd-stage video {
+  max-width: 100%;
+  max-height: 100%;
+  outline: none;
+}
+
+.igd-viewer.igd-zoomed .igd-stage video {
+  max-width: none;
+  max-height: none;
+  margin: auto;
+}
+
+.igd-stage img[hidden],
+.igd-stage video[hidden] {
+  display: none !important;
+}
